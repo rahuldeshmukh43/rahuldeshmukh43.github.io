@@ -13,8 +13,8 @@ MAX_ASSET_BYTES = 300 * 1024
 # appear in a tracked file, so we compare hashes of digit runs instead.
 PHONE_SHA256 = "853009d4a5925e4c3150f6517343849a1d40f688cd6c87bc3469d6b4f6e7c25a"
 DIGIT_RUN_RE = re.compile(r"\+?\d[\d\s.\-()]{8,}\d")
-# resume.pdf is supplied separately (phone-free export); style.css lands in Task 3.
-SKIP_EXISTENCE = {"resume.pdf", "style.css"}
+# resume.pdf is supplied separately (phone-free export). 
+SKIP_EXISTENCE = {"resume.pdf"}
 
 
 def contains_phone(text):

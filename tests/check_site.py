@@ -127,6 +127,10 @@ def check():
     if not og or not og[0].attrs.get("content", "").startswith("https://rahuldeshmukh43.github.io/"):
         errors.append("og:image must be an absolute https://rahuldeshmukh43.github.io/ URL")
 
+    tag = root.find_all(lambda n: n.tag == "p" and "tagline" in n.classes)
+    if not tag or tag[0].all_text().strip() != "Bay Area, CA":
+        errors.append("header tagline must be exactly 'Bay Area, CA'")
+
     ids = [n.attrs.get("id") for n in root.find_all(lambda n: n.tag == "section")]
     if ids != ["bio", "projects", "publications", "recreation"]:
         errors.append(f"section ids/order wrong: {ids}")

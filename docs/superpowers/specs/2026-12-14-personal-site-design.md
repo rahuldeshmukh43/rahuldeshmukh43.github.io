@@ -25,7 +25,7 @@ A minimal one-page personal site that works for two audiences:
 ## Layout (decided with mockups)
 Visual reference: the `layout-v2` mockup in `.superpowers/brainstorm/`.
 
-1. **Header:** round photo on the left. To its right: **Rahul Deshmukh, PhD**, then *Machine Learning Engineer · SLB · Sunnyvale, CA*, then a row of small outlined link buttons:
+1. **Header:** round photo on the left. To its right: **Rahul Deshmukh, PhD**, then *Bay Area, CA*, then a row of small outlined link buttons:
    - Resume → `resume.pdf`
    - LinkedIn → https://www.linkedin.com/in/rahul-deshmukh-purdue
    - GitHub → https://github.com/rahuldeshmukh43

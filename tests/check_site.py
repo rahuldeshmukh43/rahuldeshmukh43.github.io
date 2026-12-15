@@ -133,7 +133,8 @@ def check():
 
     bio_sec = root.find_all(lambda n: n.tag == "section" and n.attrs.get("id") == "bio")
     bio = bio_sec[0].all_text() if bio_sec else ""
-    for phrase in ("PhD in Electrical and Computer Engineering", "MS in Mechanical Engineering", "BS in Mechanical Engineering", "BITS Pilani", "Purdue"):
+    for phrase in ("PhD in Electrical and Computer Engineering", "MS in Mechanical Engineering", "BS in Mechanical Engineering", "BITS Pilani", "Purdue",
+                   "remote sensing", "medical imaging", "seismic imaging", "finite element method", "generative AI"):
         if phrase not in bio:
             errors.append(f"bio must mention: {phrase}")
 

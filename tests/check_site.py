@@ -42,6 +42,8 @@ REQUIRED_HREFS = [
     "https://isprs-archives.copernicus.org/articles/XLVIII-M-3-2023/211/2023/",
     "https://arxiv.org/abs/2302.12301",
     "https://github.com/rahuldeshmukh43/DIY_Hangboard",
+    "https://doi.org/10.25394/PGS.31198426",
+    "https://doi.org/10.25394/PGS.10287302",
     "https://image2026.abstractcentral.com/viewer?TAG_ACTION=SECURE_FILE_DOWNLOAD&VIEW_FILE_KEY=voX17U5KaZjgB38snVPk6aXmQjTECAtW16CqoaV9C8VTQ64c8xDBGZ78Ewu8rDBQ1K4wyS169VwepYfiZeQcQnT5SQbNBpHGTY",
 ]
 
@@ -151,16 +153,14 @@ def check():
     items = [c for c in pubs[0].children if c.tag == "li"] if pubs else []
     if pubs and "reversed" in pubs[0].attrs:
         errors.append("ol.pubs must number 1..N from most recent (no 'reversed')")
-    if len(items) != 5:
-        errors.append(f"ol.pubs must have 5 items, has {len(items)}")
+    if len(items) != 7:
+        errors.append(f"ol.pubs must have 7 items, has {len(items)}")
     else:
-        if "seismic" not in items[0].all_text().lower():
-            errors.append("first publication must be the SEG IMAGE 2026 seismic paper")
-        if "EpiMask" not in items[1].all_text():
-            errors.append("second publication must be EpiMask")
-        last_hrefs = {a.attrs.get("href", "") for a in items[-1].find_all(lambda n: n.tag == "a")}
-        if not any("2302.12301" in h for h in last_hrefs):
-            errors.append("last publication must link arXiv 2302.12301")
+        texts = [it.all_text() for it in items]
+        expect = ["seismic", "EpiMask", "PhD thesis", "SatDepth", "Featureless", "Change Detection", "MS thesis"]
+        for k, (t, e) in enumerate(zip(texts, expect), 1):
+            if e.lower() not in t.lower():
+                errors.append(f"publication #{k} should contain '{e}'")
 
     def section(sid):
         s = root.find_all(lambda n: n.tag == "section" and n.attrs.get("id") == sid)

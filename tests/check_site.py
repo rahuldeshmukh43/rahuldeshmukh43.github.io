@@ -131,6 +131,12 @@ def check():
     if not tag or tag[0].all_text().strip() != "Bay Area, CA":
         errors.append("header tagline must be exactly 'Bay Area, CA'")
 
+    bio_sec = root.find_all(lambda n: n.tag == "section" and n.attrs.get("id") == "bio")
+    bio = bio_sec[0].all_text() if bio_sec else ""
+    for phrase in ("PhD in Electrical and Computer Engineering", "MS in Mechanical Engineering", "BS in Mechanical Engineering", "BITS Pilani", "Purdue"):
+        if phrase not in bio:
+            errors.append(f"bio must mention: {phrase}")
+
     ids = [n.attrs.get("id") for n in root.find_all(lambda n: n.tag == "section")]
     if ids != ["bio", "projects", "publications", "recreation"]:
         errors.append(f"section ids/order wrong: {ids}")

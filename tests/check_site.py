@@ -13,8 +13,8 @@ MAX_ASSET_BYTES = 300 * 1024
 # appear in a tracked file, so we compare hashes of digit runs instead.
 PHONE_SHA256 = "853009d4a5925e4c3150f6517343849a1d40f688cd6c87bc3469d6b4f6e7c25a"
 DIGIT_RUN_RE = re.compile(r"\+?\d[\d\s.\-()\u2010-\u2015\u2212]{8,}\d")
-# resume.pdf is supplied separately (phone-free export). 
-SKIP_EXISTENCE = {"resume.pdf"}
+# Nothing to skip: the resume is now resume.html, tracked in the repo.
+SKIP_EXISTENCE = set()
 
 
 def contains_phone(text):
@@ -26,7 +26,7 @@ def contains_phone(text):
     return False
 
 REQUIRED_HREFS = [
-    "resume.pdf",
+    "resume.html",
     "https://www.linkedin.com/in/rahul-deshmukh-purdue",
     "https://github.com/rahuldeshmukh43",
     "https://scholar.google.com/citations?user=eELNH3wAAAAJ&hl=en",

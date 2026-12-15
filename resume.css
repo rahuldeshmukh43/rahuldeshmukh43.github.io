@@ -1,0 +1,126 @@
+/* Resume styles. Screen view mimics a Letter page; print view produces the PDF. */
+
+:root {
+  --text: #000;
+  --link: #1a3fb4;
+  --page-bg: #eee;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--text);
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  font-size: 10pt;
+  line-height: 1.15;
+}
+
+.resume {
+  max-width: 8.5in;
+  margin: 24px auto;
+  padding: 0.5in;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+a { color: var(--link); }
+
+/* Header */
+header { text-align: center; }
+
+h1 {
+  margin: 0;
+  font-size: 20pt;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.contact {
+  margin: 2px 0 0;
+  font-size: 8pt;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.summary { margin: 8px 0 6px; text-align: justify; }
+
+/* Sections */
+section { margin-top: 4px; }
+
+h2 {
+  margin: 0 0 3px;
+  padding: 1px 4px 0;
+  break-after: avoid;
+  border-top: 1px solid #000;
+  border-bottom: 1px solid #000;
+  font-size: 10pt;
+  text-transform: uppercase;
+}
+
+h3 {
+  margin: 1px 0 0 6px;
+  font-size: 10pt;
+  break-after: avoid;
+}
+
+.entry { margin-bottom: 3px; }
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.date {
+  flex-shrink: 0;
+  font-weight: bold;
+  text-align: right;
+}
+
+.role { font-style: italic; margin-left: 6px; }
+
+/* Lists */
+ul {
+  margin: 0 0 2px;
+  padding-left: 28px;
+  list-style-type: circle;
+  text-align: justify;
+}
+
+ul.dots { list-style-type: disc; }
+
+ul.plain {
+  list-style: none;
+  padding-left: 4px;
+  text-align: left;
+}
+
+/* Print / Save as PDF */
+@page {
+  size: letter;
+  margin: 0.45in 0.5in;
+}
+
+@media print {
+  body { background: #fff; }
+
+  .resume {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .page-break { break-before: page; }
+  .entry, li { break-inside: avoid; }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  .resume { margin: 0; padding: 20px 14px; }
+  h1 { font-size: 16pt; letter-spacing: 0.15em; }
+  .row { flex-direction: column; gap: 0; }
+  .date { text-align: left; }
+}

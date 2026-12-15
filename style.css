@@ -156,12 +156,13 @@ h3 {
 
   .card { flex-direction: column; }
 
-  .card-img,
-  .card-small .card-img {
+  .card-img {
     width: 100%;
-    height: auto;
-    max-height: 200px;
+    height: 160px;
   }
 
-  .card-small .card-img { max-height: 140px; }
+  .card-small .card-img {
+    width: 100%;
+    height: 110px;
+  }
 }

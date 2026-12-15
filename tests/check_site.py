@@ -12,7 +12,7 @@ MAX_ASSET_BYTES = 300 * 1024
 # SHA-256 of the personal phone number's 10 digits. The number itself must never
 # appear in a tracked file, so we compare hashes of digit runs instead.
 PHONE_SHA256 = "853009d4a5925e4c3150f6517343849a1d40f688cd6c87bc3469d6b4f6e7c25a"
-DIGIT_RUN_RE = re.compile(r"\+?\d[\d\s.\-()]{8,}\d")
+DIGIT_RUN_RE = re.compile(r"\+?\d[\d\s.\-()\u2010-\u2015\u2212]{8,}\d")
 # resume.pdf is supplied separately (phone-free export). 
 SKIP_EXISTENCE = {"resume.pdf"}
 
@@ -138,6 +138,8 @@ def check():
 
     pubs = root.find_all(lambda n: n.tag == "ol" and "pubs" in n.classes)
     items = [c for c in pubs[0].children if c.tag == "li"] if pubs else []
+    if pubs and "reversed" in pubs[0].attrs:
+        errors.append("ol.pubs must number 1..N from most recent (no 'reversed')")
     if len(items) != 5:
         errors.append(f"ol.pubs must have 5 items, has {len(items)}")
     else:
